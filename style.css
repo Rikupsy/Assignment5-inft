@@ -1,4 +1,14 @@
-/* || General setup */
+/* // <!--
+// Name: Hrigdev Thapa
+// INFT1206 – Web Development Fundamentals
+// File:style.css
+// Date: 7 august 2025
+Description: The original CSS file styles the website with
+ font-size controls tied to deprecated <font> elements. 
+ It also contains an incorrect color hex code (ff80ff missing the #) and 
+ lacks focus styles for keyboard navigation. Future commits will enhance color
+  contrast, introduce focus styles, and update styles for semantic HTML
+ *//* || General setup */
 
 html, body {
   margin: 0;
