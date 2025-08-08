@@ -6,6 +6,8 @@
 // his JavaScript file provides basic interactivity for toggling the comment section visibility and handling new comment submissions. It currently lacks keyboard accessibility and ARIA enhancements, which will be added in future commits.
 // functionality for showing/hiding the comments section
 
+// functionality for showing/hiding the comments section
+
 const showHideBtn = document.querySelector('.show-hide');
 const commentWrapper = document.querySelector('.comment-wrapper');
 
@@ -51,3 +53,4 @@ function submitComment() {
   nameField.value = '';
   commentField.value = '';
 }
+
