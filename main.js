@@ -10,39 +10,40 @@
 
 // functionality for showing/hiding the comments section with keyboard accessibility
 
+// Select elements for show/hide comments
 const showHideBtn = document.querySelector('.show-hide');
 const commentWrapper = document.querySelector('.comment-wrapper');
 
+// Initially hide comments
 commentWrapper.style.display = 'none';
 
-showHideBtn.setAttribute('tabindex', '0');
+// Make show/hide button keyboard accessible and toggle comments
+showHideBtn.setAttribute('tabindex', '0'); // make focusable
 showHideBtn.setAttribute('role', 'button');
 showHideBtn.setAttribute('aria-expanded', 'false');
-showHideBtn.setAttribute('aria-controls', 'comments-section');
 
-showHideBtn.addEventListener('click', toggleComments);
-showHideBtn.addEventListener('keydown', function(e) {
-  if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+showHideBtn.onclick = toggleComments;
+showHideBtn.onkeydown = function(e) {
+  if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault();
     toggleComments();
   }
-});
+};
 
 function toggleComments() {
-  let isHidden = commentWrapper.style.display === 'none';
-  if(isHidden) {
+  const isHidden = commentWrapper.style.display === 'none';
+  if (isHidden) {
+    commentWrapper.style.display = 'block';
     showHideBtn.textContent = 'Hide comments';
     showHideBtn.setAttribute('aria-expanded', 'true');
-    commentWrapper.style.display = 'block';
   } else {
+    commentWrapper.style.display = 'none';
     showHideBtn.textContent = 'Show comments';
     showHideBtn.setAttribute('aria-expanded', 'false');
-    commentWrapper.style.display = 'none';
   }
 }
 
-// functionality for adding a new comment via the comments form
-
+// Handle comment form submission
 const form = document.querySelector('.comment-form');
 const nameField = document.querySelector('#name');
 const commentField = document.querySelector('#comment');
@@ -54,19 +55,34 @@ form.onsubmit = function(e) {
 };
 
 function submitComment() {
-  const listItem = document.createElement('li');
-  const namePara = document.createElement('p');
-  const commentPara = document.createElement('p');
-  const nameValue = nameField.value;
-  const commentValue = commentField.value;
+  const nameValue = nameField.value.trim();
+  const commentValue = commentField.value.trim();
 
+  if (!nameValue || !commentValue) {
+    alert('Please enter both your name and comment.');
+    return;
+  }
+
+  const listItem = document.createElement('li');
+
+  // Create name paragraph, bold for emphasis
+  const namePara = document.createElement('p');
   namePara.textContent = nameValue;
+  namePara.style.fontWeight = 'bold';
+
+  // Create comment paragraph
+  const commentPara = document.createElement('p');
   commentPara.textContent = commentValue;
 
-  list.appendChild(listItem);
   listItem.appendChild(namePara);
   listItem.appendChild(commentPara);
 
+  list.appendChild(listItem);
+
+  // Clear form fields after submission
   nameField.value = '';
   commentField.value = '';
+  
+  // Optionally, set focus back to name field for easier multiple comments
+  nameField.focus();
 }
