@@ -10,7 +10,7 @@ It includes the basic structure of the wildlife website but uses deprecated
 
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
 
@@ -25,11 +25,11 @@ It includes the basic structure of the wildlife website but uses deprecated
   </head>
 
   <body>
-    <header class="header">
+    <header>
       <h1>Welcome to our wildlife website</h1>
     </header>
 
-    <nav class="nav">
+    <nav>
       <ul>
         <li><a href="#">Home</a></li>
         <li><a href="#">Our team</a></li>
@@ -38,7 +38,8 @@ It includes the basic structure of the wildlife website but uses deprecated
       </ul>
 
       <form class="search">
-        <input type="search" name="q" placeholder="Search query">
+        <label for="search-input" class="sr-only">Search site</label>
+        <input type="search" id="search-input" name="q" placeholder="Search query" aria-label="Search site">
         <input type="submit" value="Go!">
       </form>
     </nav>
@@ -64,18 +65,18 @@ It includes the basic structure of the wildlife website but uses deprecated
         </p>
 
         <p>
-          Bears can also be classified in terms of their habitat — both large and medium bears are just as at home in urban areas as they are in the countryside. Different habitats encourage different behaviour however, as you'll find out below. The below table also gives you some useful facts about bears.
+          Bears can also be classified in terms of their habitat — both large and medium bears are just as at home in urban areas as they are in the countryside. Different habitats encourange different behaviour however, as you'll find out below. The below table also gives you some useful facts about bears.
         </p>
 
-        <table>
+        <table summary="This table provides types of bears along with their coat color, adult size, habitat, lifespan, and diet.">
           <thead>
             <tr>
-              <td>Bear Type</td>
-              <td>Coat</td>
-              <td>Adult size</td>
-              <td>Habitat</td>
-              <td>Lifespan</td>
-              <td>Diet</td>
+              <th scope="col">Bear Type</th>
+              <th scope="col">Coat</th>
+              <th scope="col">Adult size</th>
+              <th scope="col">Habitat</th>
+              <th scope="col">Lifespan</th>
+              <th scope="col">Diet</th>
             </tr>
           </thead>
           <tbody>
@@ -101,16 +102,16 @@ It includes the basic structure of the wildlife website but uses deprecated
         <h3>Habitats and Eating habits</h3>
 
         <p>
-          Wild bears eat a variety of meat, fish, fruit, nuts, and other naturally growing ingredients. In general they will hunt for food themselves in woodland or rivers, but at a push they will track down their sustenance from farms or country houses. They tend to live in relative isolation, in caves, tents, or cottages.
+          Wild bears eat a variety of meat, fish, fruit, nuts, and other natually growing ingredients. In general they will hunt for food themselves in woodland or rivers, but at a push they will track down their sustenance from farms or country houses. They tend to live in relative isolation, in caves, tents, or cottages.
         </p>
 
-        <img src="media/wild-bear.jpg" alt="A wild bear standing near a river">
+        <img src="media/wild-bear.jpg" alt="Wild bear standing in forest">
 
         <p>
           Urban (gentrified) bears on the other hand have largely abandoned the old ways. They will hunt other urban creatures if necessary (including other predators like rats and foxes), but prefer to scavenge from readily available urban food outlets like dumpsters, bins, and fast food joints. When food has proven scarce, urban bears have even been known to break into people's kitchens and steal essentials like baked beans, ready meals, and microwave ovens.
         </p>
 
-        <img src="media/urban-bear.jpg" alt="An urban bear near a dumpster">
+        <img src="media/urban-bear.jpg" alt="Urban bear near dumpsters">
 
         <p>
           Urban bears will sleep anywhere they can, from bus shelters and parks, to the toilets in McDonalds, to their own apartment.
@@ -129,26 +130,26 @@ It includes the basic structure of the wildlife website but uses deprecated
         <audio controls>
           <source src="media/bear.mp3" type="audio/mp3">
           <source src="media/bear.ogg" type="audio/ogg">
-          <p>It looks like your browser doesn't support HTML5 audio players.</p>
+          <p>Your browser does not support HTML5 audio. You can read the transcript <a href="media/bear-audio-transcript.txt">here</a>.</p>
         </audio>
 
         <aside>
           <h3>About the author</h3>
+
           <p>
             Evan Wild is an unemployed plumber from Doncaster, who has been really "in to" wildlife since childhood. He once went to Chester Zoo on holiday, but got ill after eating a doner kebab.
           </p>
+
           <p>
             He has never seen a bear, but once read a Daily Mail article about them, and thinks they sound cool.
           </p>
         </aside>
 
-        <section class="comments">
-          <button class="show-hide" aria-expanded="false" aria-controls="comments-section">
-            Show comments
-          </button>
+        <section class="comments" id="comments-section">
+          <button class="show-hide" aria-expanded="false" aria-controls="comments-section">Show comments</button>
 
-          <div class="comment-wrapper" id="comments-section">
-            <h3>Add comment</h3>
+          <div class="comment-wrapper" style="display:none;">
+            <h2>Add comment</h2>
 
             <form class="comment-form">
               <div class="flex-pair">
@@ -164,7 +165,7 @@ It includes the basic structure of the wildlife website but uses deprecated
               </div>
             </form>
 
-            <h3>Comments</h3>
+            <h2>Comments</h2>
 
             <ul class="comment-container">
               <li>
@@ -178,6 +179,7 @@ It includes the basic structure of the wildlife website but uses deprecated
 
       <aside class="secondary">
         <h2>Related</h2>
+
         <ul>
           <li><a href="#">The trouble with Bees</a></li>
           <li><a href="#">The trouble with Otters</a></li>
@@ -189,10 +191,11 @@ It includes the basic structure of the wildlife website but uses deprecated
     </main>
 
     <footer>
-      <p>©Copyright 2050 by nobody. All rights reversed.</p>
+      <p>©Copyright 2050 by nobody. All rights reserved.</p>
     </footer>
 
     <script src="main.js"></script>
 
   </body>
 </html>
+
